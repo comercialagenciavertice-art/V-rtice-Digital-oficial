@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b0a">
+<title>Vértice Agenda | Gestão Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080b0a;--sidebar:#0c100e;--panel:#111614;
+  --panel2:#171e1b;--field:#0b100d;--border:#26312c;
+  --green:#91eac5;--text:#f5f7f6;--muted:#87938d;
+  --menu-hover:#1b2a23;--danger:#f08e8e;
+}
+html[data-theme="light"] {
+  --bg:#f3f6f4;--sidebar:#fff;--panel:#fff;
+  --panel2:#edf3ef;--field:#f8faf9;--border:#dce5df;
+  --green:#18865d;--text:#18221c;--muted:#718078;
+  --menu-hover:#e5f4ec;--danger:#d64e4e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--sidebar);border-right:1px solid var(--border);padding:28px 18px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{padding:0 12px 35px}
+.brand h2{font:800 22px 'Manrope',sans-serif;letter-spacing:2px}
+.brand h2 span{color:var(--green)}
+.brand small{color:var(--muted);letter-spacing:4px;font-size:9px}
+.menu-label{font-size:10px;color:var(--muted);letter-spacing:2px;padding:0 12px;margin:20px 0 12px}
+.menu{display:grid;gap:7px}
+.menu button{border:0;background:transparent;color:var(--muted);padding:13px 12px;text-align:left;border-radius:8px}
+.menu button:hover,.menu button.active{background:var(--menu-hover);color:var(--green)}
+.sidebar-bottom{margin-top:auto;padding:15px 12px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+.sidebar-bottom strong{color:var(--green);display:block;margin-bottom:5px}
+.main{flex:1;min-width:0;padding:30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
+.topbar small{color:var(--muted)}
+.topbar h1{font:700 23px 'Manrope',sans-serif;margin-top:5px}
+.top-actions{display:flex;align-items:center;gap:15px}
+.theme-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:8px;font-size:12px;font-weight:700}
+.profile{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;display:grid;place-items:center;background:var(--menu-hover);color:var(--green);border-radius:50%;font-weight:700}
+.profile span{font-size:13px}
+.profile small{display:block;margin-top:4px}
+.welcome{margin-bottom:25px}
+.welcome h2{font:700 25px 'Manrope',sans-serif;margin-bottom:7px}
+.welcome p{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
+.stat small{color:var(--muted);font-size:12px}
+.stat h2{font:800 27px 'Manrope',sans-serif;margin:13px 0 5px}
+.stat span{color:var(--green);font-size:11px}
+.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.panel-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.panel-header h3{font:700 16px 'Manrope',sans-serif}
+.panel-header button,.primary-btn{border:0;border-radius:7px;background:var(--green);color:#07100b;padding:10px 14px;font-weight:700;font-size:12px}
+.appointment{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--border)}
+.appointment-time{background:var(--menu-hover);color:var(--green);border-radius:7px;padding:10px;font-size:12px;min-width:58px;text-align:center}
+.appointment-info{flex:1;min-width:0}
+.appointment-info strong{font-size:13px}
+.appointment-info small{display:block;color:var(--muted);margin-top:5px}
+.status{font-size:10px;color:var(--green);background:var(--menu-hover);padding:6px 9px;border-radius:20px}
+.empty{color:var(--muted);font-size:13px;padding:25px 0;text-align:center}
+.page{display:none}
+.page.active{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field{display:grid;gap:7px}
+.field label{color:var(--muted);font-size:12px}
+.field input,.field select{width:100%;padding:12px;border:1px solid var(--border);border-radius:7px;background:var(--field);color:var(--text);outline:none}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.form-actions{margin-top:18px}
+.list{margin-top:20px}
+.list-item{padding:15px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.list-item small{color:var(--muted)}
+.delete-btn{background:transparent;color:var(--danger);border:1px solid var(--border);border-radius:6px;padding:7px 9px;font-size:11px}
+.notice{color:var(--muted);font-size:12px;margin-top:18px}
+.finance-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@media(max-width:650px){
+.app{display:block}.sidebar{width:100%;padding:15px;border-right:0;border-bottom:1px solid var(--border)}
+.brand{padding:0 5px 15px}.menu-label,.sidebar-bottom{display:none}
+.menu{display:flex;overflow-x:auto;gap:5px}.menu button{white-space:nowrap;font-size:12px;padding:10px}
+.main{padding:20px 14px}.topbar{margin-bottom:25px;align-items:flex-start}
+.topbar h1{font-size:18px}.top-actions{gap:8px}.theme-btn{padding:9px;font-size:11px}
+.profile span{display:none}.welcome h2{font-size:21px}.stats{gap:9px}
+.stat{padding:14px}.stat h2{font-size:22px}.form-grid{grid-template-columns:1fr}
+.finance-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><h2>VÉRTICE<span>.</span></h2><small>DIGITAL</small></div>
+  <div class="menu-label">MENU PRINCIPAL</div>
+  <nav class="menu">
+    <button class="active" data-page="dashboard">Visão geral</button>
+    <button data-page="appointments">Agendamentos</button>
+    <button data-page="clients">Clientes</button>
+    <button data-page="services">Serviços</button>
+    <button data-page="projects">Projetos</button>
+    <button data-page="finance">Financeiro</button>
+  </nav>
+  <div class="sidebar-bottom"><strong>VÉRTICE AGENDA</strong>Sistema interno de gestão</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div><small>VÉRTICE DIGITAL / PAINEL</small><h1 id="pageTitle">Visão geral</h1></div>
+  <div class="top-actions">
+    <button class="theme-btn" id="themeToggle">Tema claro</button>
+    <div class="profile"><div class="avatar">V</div><span>Administrador<small>Vértice Digital</small></span></div>
+  </div>
+</header>
+
+<section class="page active" id="dashboard">
+  <div class="welcome"><h2>Bem-vindo à Vértice Agenda.</h2><p>Gerencie sua empresa em um único lugar.</p></div>
+  <div class="stats">
+    <div class="stat"><small>Agendamentos</small><h2 id="totalAppointments">0</h2><span>Registros cadastrados</span></div>
+    <div class="stat"><small>Clientes</small><h2 id="totalClients">0</h2><span>Clientes cadastrados</span></div>
+    <div class="stat"><small>Serviços</small><h2 id="totalServices">0</h2><span>Serviços disponíveis</span></div>
+    <div class="stat"><small>Projetos</small><h2 id="totalProjects">0</h2><span>Projetos registrados</span></div>
+  </div>
+  <div class="content-grid">
+    <div class="panel"><div class="panel-header"><h3>Agendamentos recentes</h3><button onclick="showPage('appointments')">Ver todos</button></div><div id="dashboardAppointments"><div class="empty">Nenhum agendamento cadastrado.</div></div></div>
+    <div class="panel"><div class="panel-header"><h3>Acesso rápido</h3></div><div style="display:grid;gap:12px">
+      <button class="primary-btn" onclick="showPage('appointments')">+ Novo agendamento</button>
+      <button class="primary-btn" onclick="showPage('clients')">+ Novo cliente</button>
+      <button class="primary-btn" onclick="showPage('projects')">+ Novo projeto</button>
+      <button class="primary-btn" onclick="showPage('finance')">+ Registrar movimentação</button>
+    </div></div>
+  </div>
+</section>
+
+<section class="page" id="appointments">
+  <div class="panel"><div class="panel-header"><h3>Novo agendamento</h3></div>
+    <form id="appointmentForm"><div class="form-grid">
+      <div class="field"><label>Nome do cliente</label><input id="appointmentClient" required placeholder="Nome do cliente"></div>
+      <div class="field"><label>Serviço</label><input id="appointmentService" required placeholder="Serviço solicitado"></div>
+      <div class="field"><label>Data</label><input type="date" id="appointmentDate" required></div>
+      <div class="field"><label>Horário</label><input type="time" id="appointmentTime" required></div>
+    </div><div class="form-actions"><button class="primary-btn" type="submit">Salvar agendamento</button></div></form>
+  </div>
+  <div class="panel" style="margin-top:18px"><div class="panel-header"><h3>Todos os agendamentos</h3></div><div class="list" id="appointmentList"></div></div>
+</section>
+
+<section class="page" id="clients">
+  <div class="panel"><div class="panel-header"><h3>Cadastrar cliente</h3></div>
+    <form id="clientForm"><div class="form-grid">
+      <div class="field"><label>Nome completo</label><input id="clientName" required placeholder="Nome do cliente"></div>
+      <div class="field"><label>E-mail</label><input type="email" id="clientEmail" placeholder="E-mail"></div>
+      <div class="field"><label>Telefone</label><input id="clientPhone" placeholder="Telefone"></div>
+      <div class="field"><label>Empresa</label><input id="clientCompany" placeholder="Nome da empresa"></div>
+    </div><div class="form-actions"><button class="primary-btn" type="submit">Cadastrar cliente</button></div></form>
+  </div>
+  <div class="panel" style="margin-top:18px"><div class="panel-header"><h3>Lista de clientes</h3></div><div class="list" id="clientList"></div></div>
+</section>
+
+<section class="page" id="services">
+  <div class="panel"><div class="panel-header"><h3>Cadastrar serviço</h3></div>
+    <form id="serviceForm"><div class="form-grid">
+      <div class="field"><label>Nome do serviço</label><input id="serviceName" required placeholder="Ex.: Desenvolvimento de site"></div>
+      <div class="field"><label>Preço (R$)</label><input type="number" id="servicePrice" min="0" step="0.01" required placeholder="0,00"></div>
+    </div><div class="form-actions"><button class="primary-btn" type="submit">Cadastrar serviço</button></div></form>
+  </div>
+  <div class="panel" style="margin-top:18px"><div class="panel-header"><h3>Serviços cadastrados</h3></div><div class="list" id="serviceList"></div></div>
+</section>
+
+<section class="page" id="projects">
+  <div class="panel"><div class="panel-header"><h3>Cadastrar projeto</h3></div>
+    <form id="projectForm"><div class="form-grid">
+      <div class="field"><label>Nome do projeto</label><input id="projectName" required placeholder="Nome do projeto"></div>
+      <div class="field"><label>Cliente</label><input id="projectClient" placeholder="Nome do cliente"></div>
+      <div class="field"><label>Status</label><select id="projectStatus"><option>Em andamento</option><option>Concluído</option><option>Pendente</option></select></div>
+    </div><div class="form-actions"><button class="primary-btn" type="submit">Cadastrar projeto</button></div></form>
+  </div>
+  <div class="panel" style="margin-top:18px"><div class="panel-header"><h3>Projetos cadastrados</h3></div><div class="list" id="projectList"></div></div>
+</section>
+
+<section class="page" id="finance">
+  <div class="panel"><div class="panel-header"><h3>Resumo financeiro</h3></div>
+    <div class="finance-stats">
+      <div class="stat"><small>Total de entradas</small><h2 id="totalIncome">R$ 0,00</h2></div>
+      <div class="stat"><small>Total de saídas</small><h2 id="totalExpenses">R$ 0,00</h2></div>
+      <div class="stat"><small>Saldo</small><h2 id="totalBalance">R$ 0,00</h2></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:18px"><div class="panel-header"><h3>Nova movimentação</h3></div>
+    <form id="financeForm"><div class="form-grid">
+      <div class="field"><label>Descrição</label><input id="financeDescription" required placeholder="Ex.: Pagamento de site"></div>
+      <div class="field"><label>Tipo</label><select id="financeType"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div>
+      <div class="field"><label>Valor (R$)</label><input type="number" id="financeValue" min="0.01" step="0.01" required placeholder="0,00"></div>
+    </div><div class="form-actions"><button class="primary-btn" type="submit">Registrar movimentação</button></div></form>
+  </div>
+  <div class="panel" style="margin-top:18px"><div class="panel-header"><h3>Histórico financeiro</h3></div><div class="list" id="financeList"></div></div>
+  <p class="notice">Este painel é um controle administrativo local. Não substitui um sistema contábil.</p>
+</section>
+</main>
+</div>
+
+<script>
+const storageKeys={
+  appointments:"vertice_appointments",
+  clients:"vertice_clients",
+  services:"vertice_services",
+  projects:"vertice_projects",
+  finance:"vertice_finance"
+};
+
+function loadData(key){
+  try{return JSON.parse(localStorage.getItem(storageKeys[key]))||[]}
+  catch{return []}
+}
+function saveData(key,data){
+  localStorage.setItem(storageKeys[key],JSON.stringify(data));
+}
+
+let appointments=loadData("appointments");
+let clients=loadData("clients");
+let services=loadData("services");
+let projects=loadData("projects");
+let finance=loadData("finance");
+
+function money(value){
+  return Number(value||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+function newId(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+
+function showPage(page){
+  document.querySelectorAll(".page").forEach(section=>{
+    section.classList.toggle("active",section.id===page);
+  });
+  document.querySelectorAll(".menu button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+  const titles={
+    dashboard:"Visão geral",appointments:"Agendamentos",
+    clients:"Clientes",services:"Serviços",
+    projects:"Projetos",finance:"Financeiro"
+  };
+  document.getElementById("pageTitle").textContent=titles[page]||"Vértice Agenda";
+}
+document.querySelectorAll(".menu button").forEach(button=>{
+  button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+// TEMA
+const themeToggle=document.getElementById("themeToggle");
+function applyTheme(theme){
+  document.documentElement.dataset.theme=theme;
+  themeToggle.textContent=theme==="dark"?"Tema claro":"Tema escuro";
+  localStorage.setItem("vertice_theme",theme);
+}
+applyTheme(localStorage.getItem("vertice_theme")||"dark");
+themeToggle.addEventListener("click",()=>{
+  const current=document.documentElement.dataset.theme;
+  applyTheme(current==="dark"?"light":"dark");
+});
+
+// AGENDAMENTOS
+function renderAppointments(){
+  const list=document.getElementById("appointmentList");
+  const dashboard=document.getElementById("dashboardAppointments");
+  if(!appointments.length){
+    list.innerHTML='<div class="empty">Nenhum agendamento cadastrado.</div>';
+    dashboard.innerHTML='<div class="empty">Nenhum agendamento cadastrado.</div>';
+    return;
+  }
+  const sorted=[...appointments].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  list.innerHTML=sorted.map(item=>`
+    <div class="list-item">
+      <div><strong>${escapeHTML(item.client)}</strong><br>
+      <small>${escapeHTML(item.service)} · ${escapeHTML(item.date)} às ${escapeHTML(item.time)}</small></div>
+      <button class="delete-btn" onclick="deleteItem('appointments','${item.id}')">Excluir</button>
+    </div>`).join("");
+  dashboard.innerHTML=sorted.slice(0,5).map(item=>`
+    <div class="appointment">
+      <div class="appointment-time">${escapeHTML(item.time)}</div>
+      <div class="appointment-info"><strong>${escapeHTML(item.client)}</strong>
+      <small>${escapeHTML(item.service)} · ${escapeHTML(item.date)}</small></div>
+      <span class="status">Agendado</span>
+    </div>`).join("");
+}
+document.getElementById("appointmentForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  appointments.push({
+    id:newId(),
+    client:document.getElementById("appointmentClient").value.trim(),
+    service:document.getElementById("appointmentService").value.trim(),
+    date:document.getElementById("appointmentDate").value,
+    time:document.getElementById("appointmentTime").value
+  });
+  saveData("appointments",appointments);
+  event.target.reset();
+  renderAll();
+  alert("Agendamento cadastrado com sucesso!");
+});
+
+// CLIENTES
+function renderClients(){
+  const list=document.getElementById("clientList");
+  if(!clients.length){
+    list.innerHTML='<div class="empty">Nenhum cliente cadastrado.</div>';
+    return;
+  }
+  list.innerHTML=clients.map(item=>`
+    <div class="list-item">
+      <div><strong>${escapeHTML(item.name)}</strong><br>
+      <small>${escapeHTML(item.email||"Sem e-mail")} · ${escapeHTML(item.phone||"Sem telefone")}</small></div>
+      <button class="delete-btn" onclick="deleteItem('clients','${item.id}')">Excluir</button>
+    </div>`).join("");
+}
+document.getElementById("clientForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  clients.push({
+    id:newId(),
+    name:document.getElementById("clientName").value.trim(),
+    email:document.getElementById("clientEmail").value.trim(),
+    phone:document.getElementById("clientPhone").value.trim(),
+    company:document.getElementById("clientCompany").value.trim()
+  });
+  saveData("clients",clients);
+  event.target.reset();
+  renderAll();
+  alert("Cliente cadastrado com sucesso!");
+});
+
+// SERVIÇOS
+function renderServices(){
+  const list=document.getElementById("serviceList");
+  if(!services.length){
+    list.innerHTML='<div class="empty">Nenhum serviço cadastrado.</div>';
+    return;
+  }
+  list.innerHTML=services.map(item=>`
+    <div class="list-item">
+      <div><strong>${escapeHTML(item.name)}</strong><br><small>${money(item.price)}</small></div>
+      <button class="delete-btn" onclick="deleteItem('services','${item.id}')">Excluir</button>
+    </div>`).join("");
+}
+document.getElementById("serviceForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  services.push({
+    id:newId(),
+    name:document.getElementById("serviceName").value.trim(),
+    price:Number(document.getElementById("servicePrice").value)
+  });
+  saveData("services",services);
+  event.target.reset();
+  renderAll();
+  alert("Serviço cadastrado com sucesso!");
+});
+
+// PROJETOS
+function renderProjects(){
+  const list=document.getElementById("projectList");
+  if(!projects.length){
+    list.innerHTML='<div class="empty">Nenhum projeto cadastrado.</div>';
+    return;
+  }
+  list.innerHTML=projects.map(item=>`
+    <div class="list-item">
+      <div><strong>${escapeHTML(item.name)}</strong><br>
+      <small>${escapeHTML(item.client||"Sem cliente")} · ${escapeHTML(item.status)}</small></div>
+      <button class="delete-btn" onclick="deleteItem('projects','${item.id}')">Excluir</button>
+    </div>`).join("");
+}
+document.getElementById("projectForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  projects.push({
+    id:newId(),
+    name:document.getElementById("projectName").value.trim(),
+    client:document.getElementById("projectClient").value.trim(),
+    status:document.getElementById("projectStatus").value
+  });
+  saveData("projects",projects);
+  event.target.reset();
+  renderAll();
+  alert("Projeto cadastrado com sucesso!");
+});
+
+// FINANCEIRO
+function renderFinance(){
+  const list=document.getEle
